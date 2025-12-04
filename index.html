@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8" />
+<title>Drug Status – Mobile View</title>
+<style>
+/* ---------- GLOBAL STYLE ---------- */
+body {
+  font-family: Arial, sans-serif;
+  margin: 0;
+  padding: 0;
+  background: #f0f4f8;
+  color: #111;
+}
+
+/* ---------- HEADER ---------- */
+header {
+  background: linear-gradient(90deg, #4c6ef5, #15aabf);
+  color: #fff;
+  text-align: center;
+  padding: 20px 10px;
+  font-size: 34px;
+  font-weight: 700;
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+}
+
+/* ---------- SEARCH BOX ---------- */
+.search-container {
+  padding: 10px;
+  text-align: center;
+  background: #ffffff;
+  position: sticky;
+  top: 80px;
+  z-index: 999;
+}
+.search-container input {
+  padding: 14px 16px;
+  width: 95%;
+  max-width: 480px;
+  font-size: 28px;
+  border-radius: 25px;
+  border: 1px solid #ccc;
+  outline: none;
+  transition: 0.2s;
+}
+.search-container input:focus {
+  border-color: #4c6ef5;
+  box-shadow: 0 0 8px rgba(76,110,245,0.3);
+}
+
+/* ---------- DRUG CARDS ---------- */
+#drugList {
+  list-style: none;
+  padding: 10px;
+  margin: 0;
+}
+#drugList li {
+  background: #fff;
+  margin: 10px auto;
+  border-radius: 16px;
+  padding: 20px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+  font-size: 30px;
+  cursor: pointer;
+  transition: 0.25s;
+  max-width: 480px;
+}
+#drugList li:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 16px rgba(0,0,0,0.12);
+}
+
+/* ---------- REASON BOX (FULL SCREEN CARD) ---------- */
+#reason {
+  display: none;
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  overflow-y: auto;
+  background: #f0f4f8;
+  padding: 20px 10px;
+  box-sizing: border-box;
+  z-index: 999;
+}
+#reason .card {
+  background: #fff;
+  border-radius: 16px;
+  padding: 25px;
+  box-shadow: 0 6px 20px rgba(0,0,0,0.1);
+  max-width: 480px;
+  margin: 40px auto;
+  position: relative;
+}
+.drug {
+  font-size: 36px;
+  font-weight: 800;
+  color: #0b7285;
+}
+.statusBadge {
+  display: inline-block;
+  background: linear-gradient(90deg,#ff6b6b,#fa5252);
+  color: #fff;
+  padding: 8px 12px;
+  border-radius: 12px;
+  margin-top: 12px;
+  font-size: 16px;
+  font-weight: 700;
+}
+.note {
+  margin-top: 16px;
+  color: #333;
+  font-size: 28px;
+  line-height: 1.6;
+}
+#closeBtn {
+  margin-top: 24px;
+  cursor: pointer;
+  font-size: 28px;
+  font-weight: 700;
+  color: #4c6ef5;
+  text-align: right;
+}
+#closeBtn:hover {
+  text-decoration: underline;
+}
+
+/* ---------- RESPONSIVE ---------- */
+@media(max-width: 480px){
+  #drugList li {
+    padding: 18px;
+    font-size: 28px;
+  }
+  .search-container input {
+    font-size: 28px;
+  }
+  .note {
+    font-size: 28px;
+  }
+  .drug {
+    font-size: 38px;
+  }
+  #closeBtn {
+    font-size: 36px;
+  }
+}
+</style>
+</head>
+<body>
+
+<header>Drug Status – India & Abroad</header>
+
+<div class="search-container">
+  <input type="text" id="searchBar" placeholder="Search medicines…" onkeyup="filterList()" />
+</div>
+
+<ul id="drugList">
+<li onclick="showReason('Buclizine','Misuse as an appetite stimulant; lack of strong scientific evidence','USA, UK, EU')">Buclizine</li>
+<li onclick="showReason('Metamizole (Analgin)','Risk of agranulocytosis','USA, Canada, EU')">Metamizole (Analgin)</li>
+<li onclick="showReason('Nimesulide','Liver toxicity; restricted for children','USA, UK, EU')">Nimesulide</li>
+<li onclick="showReason('Furazolidone','Carcinogenic potential','USA, EU, Japan')">Furazolidone</li>
+<li onclick="showReason('Gatifloxacin (oral)','Severe blood sugar fluctuations','USA, EU, Canada')">Gatifloxacin (oral)</li>
+<li onclick="showReason('Nitrofurazone','Mutagenic and carcinogenic effects','USA, EU, Japan')">Nitrofurazone</li>
+<li onclick="showReason('Phenylpropanolamine (PPA)','Hemorrhagic stroke risk','USA, UK, Canada')">Phenylpropanolamine (PPA)</li>
+<li onclick="showReason('Thioridazine','QT prolongation and arrhythmias','USA, UK, EU')">Thioridazine</li>
+<li onclick="showReason('Aceclofenac','Gastrointestinal risk','UK, EU')">Aceclofenac</li>
+<li onclick="showReason('Ornidazole','Restricted for certain conditions','EU')">Ornidazole</li>
+<li onclick="showReason('Cerivastatin (Baycol)','Severe rhabdomyolysis and kidney failure','USA, EU, Japan')">Cerivastatin (Baycol)</li>
+<li onclick="showReason('Cisapride','Serious cardiac arrhythmia and QT prolongation','USA, EU, Canada')">Cisapride</li>
+<li onclick="showReason('Fenfluramine','Heart valve damage and pulmonary hypertension','USA, EU, Australia')">Fenfluramine</li>
+<li onclick="showReason('Oxyphenbutazone','Severe blood disorders (aplastic anemia)','USA, EU, UK')">Oxyphenbutazone</li>
+<li onclick="showReason('Pergolide','Heart valve damage (valvulopathy) risk','USA, EU, Canada')">Pergolide</li>
+<li onclick="showReason('Phenformin','Risk of lactic acidosis','USA, EU, Australia')">Phenformin</li>
+<li onclick="showReason('Ranitidine','NDMA contamination concerns','USA, EU, UK')">Ranitidine</li>
+<li onclick="showReason('Rofecoxib (Vioxx)','High risk of heart attack and stroke','USA, EU, UK')">Rofecoxib (Vioxx)</li>
+<li onclick="showReason('Sibutramine','Increased cardiovascular risk','USA, EU, Canada')">Sibutramine</li>
+<li onclick="showReason('Bromfenac','Liver toxicity risk','USA, EU')">Bromfenac</li>
+<li onclick="showReason('Alosetron','Severe constipation and ischemic colitis','USA, EU')">Alosetron</li>
+<li onclick="showReason('Cisplatin oral solution','Nephrotoxicity and severe side effects','USA, EU')">Cisplatin oral solution</li>
+<li onclick="showReason('Glyburide (glibenclamide)','Risk of hypoglycemia in elderly','UK, EU')">Glyburide (glibenclamide)</li>
+<li onclick="showReason('Mibefradil','Severe drug interactions','USA, EU')">Mibefradil</li>
+<li onclick="showReason('Pemoline','Hepatotoxicity','USA, EU, Canada')">Pemoline</li>
+<li onclick="showReason('Tolrestat','Liver toxicity','USA, EU')">Tolrestat</li>
+<li onclick="showReason('Troglitazone','Liver failure risk','USA, EU, UK')">Troglitazone</li>
+<li onclick="showReason('Valdecoxib','Increased risk of heart attack and stroke','USA, EU')">Valdecoxib</li>
+<li onclick="showReason('Benfluorex','Heart valve damage','France, EU')">Benfluorex</li>
+<li onclick="showReason('Bupropion SR 300mg','Seizure risk','USA, EU')">Bupropion SR 300mg</li>
+<li onclick="showReason('Carisoprodol (high dose)','Abuse potential','USA, EU')">Carisoprodol (high dose)</li>
+<li onclick="showReason('Chloramphenicol oral','Bone marrow toxicity','USA, EU')">Chloramphenicol oral</li>
+<li onclick="showReason('Clobutinol','Respiratory depression risk','EU')">Clobutinol</li>
+<li onclick="showReason('Dextropropoxyphene','Cardiac arrhythmias','USA, EU, UK')">Dextropropoxyphene</li>
+<li onclick="showReason('Drotrecogin alfa','Increased bleeding risk','USA, EU')">Drotrecogin alfa</li>
+<li onclick="showReason('Efalizumab','Immune suppression risk','USA, EU')">Efalizumab</li>
+<li onclick="showReason('Fialuridine','Liver failure risk','USA, EU')">Fialuridine</li>
+<li onclick="showReason('Glafenine','Kidney and liver toxicity','EU')">Glafenine</li>
+<li onclick="showReason('Grepaﬁl','Severe liver toxicity','EU')">Grepaﬁl</li>
+<li onclick="showReason('Ibufenac','Cardiac and liver risk','EU')">Ibufenac</li>
+<li onclick="showReason('Isoprenaline inhaler','Cardiac risk','USA, EU')">Isoprenaline inhaler</li>
+<li onclick="showReason('Levacetylmethadol','High addiction risk','USA, EU')">Levacetylmethadol</li>
+<li onclick="showReason('Mibolerone','Severe liver toxicity','USA, EU')">Mibolerone</li>
+<li onclick="showReason('Nefazodone','Liver failure risk','USA, EU, Canada')">Nefazodone</li>
+<li onclick="showReason('Pemoline (Cylert)','Liver failure and seizures','USA, EU')">Pemoline (Cylert)</li>
+<li onclick="showReason('Piroxicam IV','Severe side effects','EU')">Piroxicam IV</li>
+<li onclick="showReason('Roflumilast high dose','Severe GI and liver effects','USA, EU')">Roflumilast high dose</li>
+<li onclick="showReason('Sibutramine hydrochloride','Heart attack and stroke risk','USA, EU')">Sibutramine hydrochloride</li>
+<li onclick="showReason('Sparfloxacin','Tendon rupture and arrhythmia','USA, EU')">Sparfloxacin</li>
+<li onclick="showReason('Temafloxacin','Hemolytic anemia and kidney failure','USA, EU')">Temafloxacin</li>
+<li onclick="showReason('Troglitazone high dose','Liver failure risk','USA, EU')">Troglitazone high dose</li>
+<li onclick="showReason('Zomepirac','Severe GI bleeding','USA, EU')">Zomepirac</li>
+<li onclick="showReason('Fenfluramine + Phentermine','Heart valve disease','USA, EU')">Fenfluramine + Phentermine</li>
+<li onclick="showReason('Rimonabant','Psychiatric disorders','EU, Canada')">Rimonabant</li>
+<li onclick="showReason('Alosetron','Severe constipation and ischemic colitis','USA, EU')">Alosetron</li>
+<li onclick="showReason('Tegaserod','Heart attack risk','USA, EU')">Tegaserod</li>
+<li onclick="showReason('Tolcapone','Liver failure risk','USA, EU')">Tolcapone</li>
+<li onclick="showReason('Vioxx (Rofecoxib)','Heart attack and stroke','USA, EU')">Vioxx (Rofecoxib)</li>
+<li onclick="showReason('Cerivastatin','Severe rhabdomyolysis','USA, EU, Canada')">Cerivastatin</li>
+<li onclick="showReason('Cisapride','QT prolongation and arrhythmias','USA, EU, Canada')">Cisapride</li>
+<li onclick="showReason('Fenfluramine','Heart valve problems','USA, EU, Australia')">Fenfluramine</li>
+<li onclick="showReason('Pergolide','Heart valve damage','USA, EU')">Pergolide</li>
+<li onclick="showReason('Oxyphenbutazone','Blood disorders','USA, EU')">Oxyphenbutazone</li>
+<li onclick="showReason('Phenformin','Lactic acidosis risk','USA, EU')">Phenformin</li>
+<li onclick="showReason('Ranitidine','NDMA contamination','USA, EU, UK')">Ranitidine</li>
+<li onclick="showReason('Sibutramine','Cardiovascular risk','USA, EU')">Sibutramine</li>
+<li onclick="showReason('Thioridazine','Arrhythmia risk','USA, EU, UK')">Thioridazine</li>
+<li onclick="showReason('Gatifloxacin','Severe blood sugar changes','USA, EU')">Gatifloxacin</li>
+<li onclick="showReason('Nitrofurazone','Mutagenic/carcinogenic','USA, EU, Japan')">Nitrofurazone</li>
+<li onclick="showReason('Furazolidone','Carcinogenic potential','USA, EU, Japan')">Furazolidone</li>
+<li onclick="showReason('Rofecoxib','Heart attack/stroke','USA, EU')">Rofecoxib</li>
+<li onclick="showReason('Phenylpropanolamine','Hemorrhagic stroke','USA, EU')">Phenylpropanolamine</li>
+</ul>
+
+
+<div id="reason">
+  <div class="card"></div>
+</div>
+
+<script>
+function filterList() {
+  const q = document.getElementById('searchBar').value.toLowerCase();
+  const items = document.querySelectorAll('#drugList li');
+  document.getElementById('drugList').style.display = "block";
+  items.forEach(item => {
+    item.style.display = item.textContent.toLowerCase().includes(q) ? "" : "none";
+  });
+  document.getElementById('reason').style.display = "none";
+}
+
+function showReason(drug, reasonText, countries) {
+  const box = document.getElementById('reason');
+  const card = box.querySelector('.card');
+  box.style.display = "block";
+  document.getElementById('drugList').style.display = "none";
+
+  card.innerHTML = `
+    <div class="drug">${drug}</div>
+    <div class="statusBadge">Banned in: ${countries} • Sold in India</div>
+    <div class="note">${reasonText}</div>
+    <div id="closeBtn" onclick="closeReason()">← Back to List</div>
+  `;
+}
+
+function closeReason() {
+  document.getElementById('reason').style.display = "none";
+  document.getElementById('drugList').style.display = "block";
+}
+</script>
+
+</body>
+</html> 
